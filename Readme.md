@@ -1,5 +1,5 @@
 
-# 🌐 AJ Translator
+# 🌐 Translator
 
 AJ Translator is a modern Django-based web application for translating text into multiple languages, featuring a premium glassmorphic dark UI and instant, in-page translation.
 
