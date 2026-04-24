@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AJ Translator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #6366f1;
+    --secondary: #8b5cf6;
+    --bg: #0f172a;
+    --card: rgba(255,255,255,0.05);
+    --border: rgba(255,255,255,0.1);
+    --text: #f1f5f9;
+    --subtext: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #1e293b, #020617);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app {
+    width: 450px;
+    backdrop-filter: blur(20px);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.header {
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.header p {
+    font-size: 13px;
+    color: var(--subtext);
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    margin-top: 10px;
+}
+
+textarea:focus {
+    border-color: var(--primary);
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+select {
+    flex: 1;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+}
+
+button {
+    flex: 1;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--border);
+    color: var(--text);
+    min-height: 60px;
+}
+
+.label {
+    font-size: 12px;
+    color: var(--subtext);
+    margin-bottom: 5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="header">
+        <h1>Translator</h1>
+        <p>Premium AI-powered translation</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="label">Input</div>
+        <textarea name="translate" placeholder="Type something...">{{ text }}</textarea>
+
+        <div class="controls">
+            <select name="language">
+                <option value="hi">Hindi</option>
+                <option value="pa">Punjabi</option>
+                <option value="fr">French</option>
+                <option value="en">English</option>
+            </select>
+
+            <button type="submit">Translate</button>
+        </div>
+    </form>
+
+    {% if translation %}
+    <div class="result">
+        <div class="label">Output</div>
+        {{ translation }}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
